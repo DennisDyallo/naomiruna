@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naomi Runa — Progressive Soul & Conscious Hip-Hop | Echological.fm</title>
+<meta name="description" content="Naomi Runa is a genre-defying artist merging hip-hop, organic soul, and spiritual mysticism. Booking and EPK via Echological.fm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1A1410;
+    --bg-elevated: #231D17;
+    --bg-card: #2A231C;
+    --border: rgba(255,255,255,0.08);
+    --border-hover: rgba(255,255,255,0.15);
+    --text: #F0EAE0;
+    --text-secondary: #B8AFA3;
+    --text-muted: #807868;
+    --accent: #C27848;
+    --accent-light: #D4915F;
+    --accent-glow: rgba(194, 120, 72, 0.15);
+    --accent-secondary: #8B6A4E;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 1.1rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: background 0.4s;
+  }
+  nav.scrolled { background: rgba(26, 20, 16, 0.92); backdrop-filter: blur(12px); }
+  .nav-brand { display: flex; align-items: center; gap: 1.5rem; }
+  .nav-brand a { font-size: 0.78rem; font-weight: 500; color: var(--text-muted); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.3s; }
+  .nav-brand a:hover { color: var(--accent); }
+  .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+  .nav-links a { font-size: 0.8rem; font-weight: 500; color: var(--text-secondary); text-decoration: none; letter-spacing: 0.04em; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: flex-end;
+    padding: 0 2.5rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 30%, var(--accent-glow), transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(139, 106, 78, 0.08), transparent 50%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 700px; }
+  .hero-genre {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+  }
+  .hero h1 {
+    font-family: var(--serif); font-size: clamp(3.5rem, 7vw, 6rem);
+    font-weight: 300; line-height: 1.05; margin-bottom: 1.25rem;
+    opacity: 0; animation: fadeUp 0.7s 0.35s forwards;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent-light); }
+  .hero-tagline {
+    font-family: var(--serif); font-size: 1.25rem; font-weight: 300;
+    font-style: italic; color: var(--text-secondary); margin-bottom: 2rem;
+    opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--text); text-decoration: none;
+    border-bottom: 1.5px solid var(--accent); padding-bottom: 3px;
+    transition: color 0.3s;
+    opacity: 0; animation: fadeUp 0.7s 0.65s forwards;
+  }
+  .hero-cta:hover { color: var(--accent); }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 2.5rem; }
+  .inner { max-width: 900px; margin: 0 auto; }
+  .section-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+  .section-title { font-family: var(--serif); font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 300; line-height: 1.2; margin-bottom: 2rem; }
+
+  /* ── BIO ── */
+  .bio { background: var(--bg-elevated); }
+  .bio-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3.5rem; align-items: start; }
+  .bio p { color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.95rem; line-height: 1.7; }
+  .bio-aside { padding-left: 2rem; border-left: 1px solid var(--border); }
+  .bio-aside blockquote { font-family: var(--serif); font-size: 1.4rem; font-weight: 300; font-style: italic; line-height: 1.4; color: var(--text); margin-bottom: 0.75rem; }
+  .bio-aside .attr { font-size: 0.78rem; color: var(--text-muted); }
+  .detail-row { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.7rem; }
+  .detail { display: flex; gap: 0.75rem; }
+  .detail .lbl { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); min-width: 70px; }
+  .detail .val { font-size: 0.9rem; color: var(--text-secondary); }
+
+  /* ── OFFERINGS ── */
+  .offerings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .offering {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px;
+    padding: 2rem 1.75rem; transition: border-color 0.3s, transform 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .offering::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: var(--accent); transform: scaleX(0); transition: transform 0.4s; transform-origin: left; }
+  .offering:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+  .offering:hover::after { transform: scaleX(1); }
+  .offering h3 { font-family: var(--serif); font-size: 1.2rem; font-weight: 400; margin-bottom: 0.5rem; }
+  .offering .sub { font-size: 0.75rem; color: var(--accent); font-weight: 500; letter-spacing: 0.05em; margin-bottom: 0.75rem; }
+  .offering p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.55; }
+
+  /* ── MEDIA ── */
+  .media { background: var(--bg-elevated); }
+  .video-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+  .video-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px;
+    overflow: hidden; text-decoration: none; color: inherit; transition: border-color 0.3s;
+  }
+  .video-card:hover { border-color: var(--border-hover); }
+  .video-thumb {
+    width: 100%; aspect-ratio: 16/9; background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; color: var(--accent); position: relative;
+  }
+  .video-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .video-info { padding: 1rem 1.25rem; }
+  .video-info h4 { font-size: 0.88rem; font-weight: 500; margin-bottom: 0.2rem; }
+  .video-info span { font-size: 0.78rem; color: var(--text-muted); }
+
+  /* ── RELEASES ── */
+  .release-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px;
+    padding: 2rem; display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center;
+  }
+  .release-art { width: 120px; height: 120px; background: var(--accent-glow); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 2.5rem; color: var(--accent); }
+  .release-info h3 { font-family: var(--serif); font-size: 1.3rem; font-weight: 400; margin-bottom: 0.3rem; }
+  .release-info .meta { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+  .release-info p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.55; }
+  .release-tracks { margin-top: 0.75rem; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .track { font-size: 0.75rem; font-weight: 500; padding: 0.25rem 0.6rem; background: var(--accent-glow); color: var(--accent); border-radius: 3px; }
+
+  /* ── BOOKING ── */
+  .booking { background: var(--bg-elevated); }
+  .booking-content { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .booking p { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.25rem; }
+  .booking-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.85rem; font-weight: 500; color: var(--accent);
+    text-decoration: none; transition: opacity 0.2s;
+  }
+  .booking-link:hover { opacity: 0.75; }
+  .booking-refs h4 { font-size: 0.85rem; font-weight: 500; margin-bottom: 0.75rem; }
+  .ref-list { list-style: none; }
+  .ref-list li { font-size: 0.88rem; color: var(--text-secondary); padding: 0.35rem 0; border-bottom: 1px solid var(--border); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2.5rem; text-align: center; font-size: 0.78rem;
+    color: var(--text-muted); border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 0 1.5rem 4rem; }
+    .bio-grid, .offerings-grid, .video-grid, .booking-content { grid-template-columns: 1fr; }
+    .offerings-grid { gap: 1rem; }
+    .release-card { grid-template-columns: 1fr; }
+    .release-art { width: 80px; height: 80px; font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-brand">
+    <a href="https://echological.fm">Echological.fm</a>
+    <a href="https://echological.fm/naomiruna/epk/">EPK</a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#offerings">Offerings</a></li>
+    <li><a href="#media">Media</a></li>
+    <li><a href="#booking">Booking</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-genre">Progressive soul · Conscious hip-hop · World fusion</div>
+    <h1>Naomi <em>Runa</em></h1>
+    <p class="hero-tagline">"With poetry in the soul and song in the heart."</p>
+    <a href="#booking" class="hero-cta">Inquire now →</a>
+  </div>
+</section>
+
+<section class="bio" id="about">
+  <div class="inner reveal">
+    <div class="section-label">The artist</div>
+    <div class="bio-grid">
+      <div>
+        <p>
+          Naomi Runa is a genre-defying artist who weaves together the grit of hip-hop,
+          the groove of organic soul, and the depth of spiritual mysticism. Her music is
+          a "Sacred Union" — a bridge between the urban and the divine.
+        </p>
+        <p>
+          A veteran of the Swedish underground scene, she honed her craft as vocalist
+          and songwriter in the progressive soul band Märkligheten and the hip-hop
+          collective Vulvanas. Following a deep spiritual journey, Naomi returned with
+          a reinvented sound — merging roots in soul and hip-hop with world music
+          textures and electronic soundscapes.
+        </p>
+        <p>
+          Her lyrics, poetic invocations often sung in Swedish, explore themes of the
+          Divine Feminine, the sacredness of nature, and the power of vulnerability.
+          Collaborating with multi-instrumentalist/producer Galaxen (Max Sjunnesson),
+          she creates sonic landscapes where survival and hope live in symbiosis.
+        </p>
+      </div>
+      <div class="bio-aside">
+        <blockquote>"Spiritual, floating, jazzy, trippy, emotional..."</blockquote>
+        <span class="attr">— Street 66 Music Blog</span>
+        <div class="detail-row">
+          <div class="detail"><span class="lbl">Base</span><span class="val">Stockholm / Sörmland</span></div>
+          <div class="detail"><span class="lbl">Label</span><span class="val">InannaMa Records</span></div>
+          <div class="detail"><span class="lbl">Active</span><span class="val">Since 2007</span></div>
+          <div class="detail"><span class="lbl">Producer</span><span class="val">Galaxen (Max Sjunnesson)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="releases" id="releases">
+  <div class="inner reveal">
+    <div class="section-label">Current release</div>
+    <div class="release-card">
+      <div class="release-art">♆</div>
+      <div class="release-info">
+        <h3>Naomi & Alltet</h3>
+        <div class="meta">Full album · May 30, 2025 · InannaMa Records</div>
+        <p>A retro-futuristic soul experience blending organic instrumentation with modern production. An invitation to dance, reflect, and awaken.</p>
+        <div class="release-tracks">
+          <span class="track">Som Du Är (Sacred Union)</span>
+          <span class="track">Ancient Herstory</span>
+          <span class="track">Vulkan</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="offerings" id="offerings">
+  <div class="inner">
+    <div class="section-label reveal">Performance offerings</div>
+    <h2 class="section-title reveal">Three formats, one energy</h2>
+    <div class="offerings-grid">
+      <div class="offering reveal">
+        <h3>Naomi Runa Band</h3>
+        <div class="sub">Festival / Club</div>
+        <p>The full experience. Dynamic blend of soulish guitar, jazzy double bass, and infectious percussion. Groovy, energetic, deeply musical.</p>
+      </div>
+      <div class="offering reveal">
+        <h3>Naomi Runa Trio</h3>
+        <div class="sub">Intimate</div>
+        <p>Stripped-back formation focusing on poetry and voice. "Tiny Desk" style intimacy — ideal for cultural centers, listening parties, smaller venues.</p>
+      </div>
+      <div class="offering reveal">
+        <h3>Sacred Fusion</h3>
+        <div class="sub">Ceremonial / Fusion</div>
+        <p>Atmospheric, meditative, and trance-inducing. Electronic elements meet world instrumentation. For conscious festivals and yoga retreats.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="media" id="media">
+  <div class="inner">
+    <div class="section-label reveal">Watch & listen</div>
+    <h2 class="section-title reveal">Visual immersion</h2>
+    <div class="video-grid reveal">
+      <a href="https://www.youtube.com/watch?v=ZxO_05tOSJw" class="video-card" target="_blank">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/ZxO_05tOSJw/hqdefault.jpg" alt="Som Du Är">
+        </div>
+        <div class="video-info">
+          <h4>Som Du Är (Sacred Union)</h4>
+          <span>Official music video</span>
+        </div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=ORW_s6PKqms" class="video-card" target="_blank">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/ORW_s6PKqms/hqdefault.jpg" alt="Vulkan Live">
+        </div>
+        <div class="video-info">
+          <h4>Vulkan — Live at Urkult</h4>
+          <span>Festival performance</span>
+        </div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=oFn0INCOOOo" class="video-card" target="_blank">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/oFn0INCOOOo/hqdefault.jpg" alt="Tiny Kitchen">
+        </div>
+        <div class="video-info">
+          <h4>Gör Det Ändå</h4>
+          <span>Tiny Kitchen Concert</span>
+        </div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=6XzqhTwIkLM" class="video-card" target="_blank">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/6XzqhTwIkLM/hqdefault.jpg" alt="Herstory Live">
+        </div>
+        <div class="video-info">
+          <h4>Herstory — Live @ House of Creative</h4>
+          <span>Live session</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="inner">
+    <div class="section-label reveal">Booking</div>
+    <h2 class="section-title reveal">Bring Naomi to your stage</h2>
+    <div class="booking-content reveal">
+      <div>
+        <p>
+          Whether you need a full band festival slot, an intimate trio for a cultural
+          evening, or a ceremonial sacred fusion set — Naomi adapts to the space and
+          lifts the room.
+        </p>
+        <p>
+          Few artists merge Swedish hip-hop/soul flow with this depth of spiritual
+          and world music undertones. Experienced across underground clubs, world
+          music festivals, and listening rooms.
+        </p>
+        <a href="mailto:bookings@echological.fm" class="booking-link">bookings@echological.fm ↗</a>
+      </div>
+      <div class="booking-refs">
+        <h4>Notable performances</h4>
+        <ul class="ref-list">
+          <li>Urkult Festival (2024)</li>
+          <li>Landet, Stockholm (2025)</li>
+          <li>Kista Världsmusikfestival</li>
+          <li>Tiny Kitchen Concert (YouTube)</li>
+          <li>House of Creative, Solna</li>
+          <li>Futurum, Järna</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Management: <a href="https://dyallo.se">Dennis Dyallo</a> via <a href="https://echological.fm">Echological.fm</a> · Base: Stockholm, Sweden</p>
+</footer>
+
+<script>
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+  window.addEventListener('scroll', () => document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60));
+  const obs = new IntersectionObserver(entries => entries.forEach((e,i) => { if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*60);obs.unobserve(e.target)} }), {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
